@@ -1,0 +1,14 @@
+# Django / Python
+__pycache__/
+*.py[cod]
+db.sqlite3
+
+# Local configuration
+.env
+.env.*
+
+# Virtual environments
+Env/
+env/
+.venv/
+venv/

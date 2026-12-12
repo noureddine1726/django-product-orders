@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recherche de Produit</title>
+</head>
+<body>
+
+    <form action="" method="GET">
+        <label for="">Entrez le nom du produit :</label>
+        <input type="text" name="search" id="">
+        <button type="submit">démarrer la recherche</button>
+    </form>
+
+    <hr>
+
+    {% if query %}
+        
+    
+        {% if products %}
+            <h4> Résultat de recherche niveau 1 : </h4>
+            <ul>
+            {% for product in products %}
+                <li> Nom du produit: {{ product.Prd_Name }}, son prix: {{ product.Price }} Da. </li>
+            {% endfor %}
+            </ul>
+        
+       
+        {% elif products_by_ingredient %}
+            <p>Recherche niveau 1 - Aucun produit n'a été trouvé !</p>
+            <h4> Résultat de recherche niveau 2 (par ingrédient) : </h4>
+            <ul>
+            {% for product in products_by_ingredient %}
+                <li> Produit lié : {{ product.Prd_Name }} </li>
+            {% endfor %}
+            </ul>
+            
+    
+        {% else %}
+            <p>Recherche niveau 1 - Aucun produit n'a été trouvé !</p>
+            <p>Recherche niveau 2 - Aucun ingrédient n'a été trouvé !</p>
+        {% endif %}
+
+    {% endif %}
+</body>
+</html>

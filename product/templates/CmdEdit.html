@@ -1,0 +1,8 @@
+<h3>Edit Commande</h3>
+<form method="POST">
+{% csrf_token %}
+{{ form.as_p}}
+<a href=" {% url 'CmdList' %}"> Annuler</a>
+<!-- Return to the previous page and cancel the update -->
+<input type="submit" value="Modifier">
+</form>
